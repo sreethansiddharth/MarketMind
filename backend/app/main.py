@@ -7,6 +7,7 @@ from fastapi import FastAPI, HTTPException
 from .config import CACHE_TTL_SECONDS, HISTORY_DAYS_RETURNED, STOCKS
 from .data import fetch_history
 from .indicators import add_indicators
+from .signal import compute_signal
 
 app = FastAPI(title="MarketMind Lite")
 _cache: dict[str, tuple[float, dict]] = {}
@@ -32,6 +33,7 @@ def build_stock_data(ticker: str) -> dict:
         "as_of": df.index[-1].strftime("%Y-%m-%d"),
         "price": {"latest": _num(last["Close"]), "change_1d_pct": pct(1), "change_30d_pct": pct(30)},
         "indicators": {"sma20": _num(last["sma20"]), "rsi14": _num(last["rsi14"])},
+        "signal": compute_signal(float(last["Close"]), _num(last["sma20"]), _num(last["rsi14"])),
         "history": [
             {"date": d.strftime("%Y-%m-%d"), "close": _num(r.Close), "sma20": _num(r.sma20)}
             for d, r in df.tail(HISTORY_DAYS_RETURNED).iterrows()
