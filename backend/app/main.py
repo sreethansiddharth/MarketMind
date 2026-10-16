@@ -2,7 +2,10 @@
 import math
 import time
 
+from pathlib import Path
+
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
 
 from .config import CACHE_TTL_SECONDS, HISTORY_DAYS_RETURNED, STOCKS
 from .data import fetch_history
@@ -82,3 +85,23 @@ def stock(ticker: str, explain: bool = True):
     """explain=false skips news + LLM (fast path: prices, indicators, signal only)."""
     t = _validate(ticker)
     return get_full(t) if explain else get_stock_data(t)
+
+
+@app.get("/watchlist")
+def watchlist():
+    """One-line summary per stock (no news/LLM, so it is fast and free)."""
+    rows = []
+    for t, name in STOCKS.items():
+        d = get_stock_data(t)
+        rows.append({"ticker": t, "name": name, "price": d["price"]["latest"],
+                     "change_1d_pct": d["price"]["change_1d_pct"], "rsi14": d["indicators"]["rsi14"],
+                     "label": d["signal"]["label"], "data_source": d["data_source"]})
+    return rows
+
+
+FRONTEND = Path(__file__).resolve().parents[2] / "frontend" / "index.html"
+
+
+@app.get("/", include_in_schema=False)
+def index():
+    return FileResponse(FRONTEND)
