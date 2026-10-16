@@ -6,11 +6,14 @@ from fastapi import FastAPI, HTTPException
 
 from .config import CACHE_TTL_SECONDS, HISTORY_DAYS_RETURNED, STOCKS
 from .data import fetch_history
+from .llm import explain
+from .news import fetch_news
 from .indicators import add_indicators
 from .signal import compute_signal
 
 app = FastAPI(title="MarketMind Lite")
 _cache: dict[str, tuple[float, dict]] = {}
+_full_cache: dict[str, tuple[float, dict]] = {}
 
 
 def _num(x, nd=2):
@@ -50,6 +53,18 @@ def get_stock_data(ticker: str) -> dict:
     return data
 
 
+def get_full(ticker: str) -> dict:
+    """Stock data + news + explanation. Cached together so repeat clicks are instant."""
+    hit = _full_cache.get(ticker)
+    if hit and time.time() - hit[0] < CACHE_TTL_SECONDS:
+        return hit[1]
+    data = dict(get_stock_data(ticker))
+    data["news"] = fetch_news(ticker)
+    data["explanation"] = explain(data, data["news"])
+    _full_cache[ticker] = (time.time(), data)
+    return data
+
+
 def _validate(ticker: str) -> str:
     t = ticker.upper()
     if t not in STOCKS:
@@ -63,5 +78,7 @@ def list_stocks():
 
 
 @app.get("/stock/{ticker}")
-def stock(ticker: str):
-    return get_stock_data(_validate(ticker))
+def stock(ticker: str, explain: bool = True):
+    """explain=false skips news + LLM (fast path: prices, indicators, signal only)."""
+    t = _validate(ticker)
+    return get_full(t) if explain else get_stock_data(t)
