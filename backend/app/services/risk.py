@@ -70,6 +70,11 @@ def position_size(
     warnings: list[str] = []
     if pct > LARGE_POSITION_PCT:
         warnings.append("This position is large relative to your capital.")
+    if value > cap:
+        warnings.append(
+            "This position would cost more than your total capital, so you could not buy it "
+            "without borrowing. A stop this close to the entry makes the share count very large."
+        )
     if per_share / entry * 100 < TIGHT_STOP_PCT:
         warnings.append("Your stop is very close; normal price moves may trigger it.")
     if max_shares == 0:

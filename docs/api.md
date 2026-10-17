@@ -156,7 +156,7 @@ Pure computation; nothing is stored.
 ```
 `stop_loss_price` is optional. If omitted, only `risk_amount` is computed and a warning explains that without a stop-loss the loss is not limited.
 
-Warnings: position > 25% of capital; stop closer than 0.5% of entry; risk budget too small for even one share.
+Warnings: position > 25% of capital; position costing more than 100% of capital (could not be bought without borrowing); stop closer than 0.5% of entry; risk budget too small for even one share.
 Rejected (422 `invalid_input`): capital ≤ 0, max loss outside (0, 100], entry ≤ 0, stop ≤ 0, stop equal to entry, stop above entry (long positions only in v1).
 
 ---

@@ -104,7 +104,7 @@ position_pct     = position_value / capital × 100
 ```
 - Computed with `Decimal` so values such as ₹1,000 ÷ ₹7 floor exactly (142, not 143).
 - Shares are always **rounded down**, so risk never exceeds the budget.
-- Warnings: position >25% of capital (exactly 25% is not flagged); stop distance <0.5% of entry (exactly 0.5% is not flagged); no stop-loss; budget too small for one share.
+- Warnings: position >25% of capital (exactly 25% is not flagged); position costing more than 100% of capital (a very tight stop makes the share count huge, and it could not be bought without borrowing); stop distance <0.5% of entry (exactly 0.5% is not flagged); no stop-loss; budget too small for one share.
 - v1 supports long (buy) positions only: a stop at or above the entry is rejected.
 - A stop-loss does not guarantee that loss: gaps can jump over it. The UI says so.
 

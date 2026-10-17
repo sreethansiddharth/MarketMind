@@ -76,3 +76,12 @@ def test_risk_too_small_for_one_share():
     r = position_size(capital=1000, max_loss_pct=1, entry_price=100, stop_loss_price=50)
     assert r.max_shares == 0
     assert any("not enough" in w.lower() for w in r.warnings)
+
+
+def test_position_costing_more_than_capital_gets_a_stronger_warning():
+    r = position_size(capital=500_000, max_loss_pct=1, entry_price=100, stop_loss_price=99.8)
+    assert r.max_shares == 25_000
+    assert r.position_pct_of_capital == 500
+    assert any("more than your total capital" in w for w in r.warnings)
+    ok = position_size(capital=500_000, max_loss_pct=1, entry_price=100, stop_loss_price=95)
+    assert not any("more than your total capital" in w for w in ok.warnings)

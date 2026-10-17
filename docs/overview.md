@@ -216,7 +216,7 @@ the only user data stored is paper-trading accounts. No bank or broker credentia
 | No endpoint or screen gives buy/sell advice | Done | `test_no_endpoint_gives_personal_advice` |
 | README, `api.md`, `methodology.md` complete | Done | this folder |
 
-**Honest caveats about what was and was not verified.** The backend (78 tests), frontend (18 tests) and a Playwright smoke test
+**Honest caveats about what was and was not verified.** The backend (79 tests), frontend (18 tests) and a Playwright smoke test
 all pass, and the real server boots, migrates and seeds itself. But the build environment could not reach Yahoo Finance, news
 sites, or Docker registries, so: live price ingestion, live news fetching, FinBERT sentiment, the PostgreSQL path and
 `docker compose up --build` were **not exercised end to end**. Those code paths are written defensively and tested against

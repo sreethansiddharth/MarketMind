@@ -9,6 +9,14 @@ reactions **with sample sizes**, and lets you practise with a risk calculator an
 It never says "buy X". It shows ranges and history instead of confident predictions, labels data age everywhere, links every
 news-derived claim to its source, and says "data unavailable" rather than guessing.
 
+## What it looks like
+
+Real screenshots of the running app (no mock data; the build sandbox had no market-data access, so the dashboard shows its honest empty state):
+
+| Dashboard with no data loaded | Risk calculator with warnings |
+|---|---|
+| ![Dashboard shows "Data unavailable right now" instead of guessing](docs/screenshots/dashboard-no-data.png) | ![Risk calculator warns when the stop is very close](docs/screenshots/risk-warning.png) |
+
 ## Documentation (start here)
 
 | Doc | For |
@@ -70,7 +78,7 @@ cd frontend && npm run lint && npm run format:check && npm run typecheck && npm 
 cd frontend && npm run e2e         # Playwright smoke test (API mocked; set CHROMIUM_PATH to reuse an installed Chromium)
 ```
 Tests never touch the live network: ingestion runs on saved fixtures in `backend/tests/fixtures/`, prices in tests are
-clearly-synthetic series. Current status: **78 backend tests, 18 frontend tests, 1 end-to-end smoke test**, all passing.
+clearly-synthetic series. Current status: **79 backend tests, 18 frontend tests, 1 end-to-end smoke test**, all passing.
 
 ## Project layout
 
