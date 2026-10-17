@@ -1,23 +1,43 @@
-"""Fixed stock universe and tunable constants (kept in one place on purpose)."""
-import os
+"""Settings. Everything configurable comes from the environment / .env, never from code."""
 
-STOCKS = {
-    "AAPL": "Apple",
-    "MSFT": "Microsoft",
-    "GOOGL": "Alphabet (Google)",
-    "AMZN": "Amazon",
-    "TSLA": "Tesla",
-    "NVDA": "NVIDIA",
-    "META": "Meta Platforms",
-    "JPM": "JPMorgan Chase",
-}
+from functools import lru_cache
 
-SMA_WINDOW = 20
-RSI_WINDOW = 14
-RSI_OVERBOUGHT = 70
-RSI_OVERSOLD = 30
+from pydantic import Field
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
-HISTORY_DAYS_RETURNED = 120   # how many days of chart data the API returns
-CACHE_TTL_SECONDS = 15 * 60   # recompute at most every 15 minutes per ticker
 
-LLM_MODEL = os.environ.get("MARKETMIND_MODEL", "claude-haiku-5-5")
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+
+    app_env: str = "dev"
+    database_url: str = "sqlite:///./marketmind.db"
+    newsapi_key: str = ""
+    admin_token: str = "change-me"
+    cors_origins: str = "http://localhost:5173"
+    news_poll_minutes: int = 20
+    price_poll_minutes: int = 15
+    max_loss_per_trade_pct: float = 1.0
+    default_paper_cash: float = 500000
+    paper_slippage_pct: float = 0.0
+    finbert_model: str = "ProsusAI/finbert"
+    # Turn off in tests / one-off scripts so no background threads start.
+    enable_scheduler: bool = True
+    # Optional curated context shown on the dashboard. Left unset = shown as "unavailable".
+    repo_rate_pct: float | None = None
+    repo_rate_as_of: str = ""
+    news_rss_feeds: list[str] = Field(
+        default_factory=lambda: [
+            "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms",
+            "https://www.moneycontrol.com/rss/latestnews.xml",
+            "https://feeds.reuters.com/reuters/businessNews",
+        ]
+    )
+
+    @property
+    def cors_origin_list(self) -> list[str]:
+        return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()

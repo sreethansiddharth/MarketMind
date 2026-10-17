@@ -1,0 +1,31 @@
+# Seed instruments. `aliases` drive news-to-instrument matching (case-insensitive, whole word).
+# yf_ticker values are Yahoo Finance tickers (unofficial, may be delayed or occasionally wrong).
+- {symbol: NIFTY, name: NIFTY 50, exchange: NSE, type: index, sector: null, yf_ticker: "^NSEI", aliases: [nifty, nifty 50, nifty50]}
+- {symbol: SENSEX, name: S&P BSE SENSEX, exchange: BSE, type: index, sector: null, yf_ticker: "^BSESN", aliases: [sensex]}
+- {symbol: INDIAVIX, name: India VIX, exchange: NSE, type: index, sector: null, yf_ticker: "^INDIAVIX", aliases: [india vix, vix]}
+- {symbol: BRENT, name: Brent crude oil (futures), exchange: GLOBAL, type: commodity, sector: Energy, yf_ticker: "BZ=F", aliases: [brent, crude oil, crude prices, oil prices]}
+- {symbol: GOLD, name: Gold (futures, USD/oz), exchange: GLOBAL, type: commodity, sector: null, yf_ticker: "GC=F", aliases: [gold prices, gold rate, gold price, bullion]}
+- {symbol: USDINR, name: US dollar / Indian rupee, exchange: GLOBAL, type: fx, sector: null, yf_ticker: "INR=X", aliases: [rupee, usd/inr, usdinr]}
+# Sector indices used as proxies for "sectors" in the impact map and history studies.
+- {symbol: NIFTYBANK, name: NIFTY Bank, exchange: NSE, type: index, sector: Banks, yf_ticker: "^NSEBANK", aliases: [bank nifty, nifty bank]}
+- {symbol: NIFTYIT, name: NIFTY IT, exchange: NSE, type: index, sector: IT, yf_ticker: "^CNXIT", aliases: [nifty it]}
+- {symbol: NIFTYAUTO, name: NIFTY Auto, exchange: NSE, type: index, sector: Autos, yf_ticker: "^CNXAUTO", aliases: [nifty auto]}
+- {symbol: NIFTYFMCG, name: NIFTY FMCG, exchange: NSE, type: index, sector: FMCG, yf_ticker: "^CNXFMCG", aliases: [nifty fmcg]}
+- {symbol: NIFTYPHARMA, name: NIFTY Pharma, exchange: NSE, type: index, sector: Pharma, yf_ticker: "^CNXPHARMA", aliases: [nifty pharma]}
+- {symbol: NIFTYMETAL, name: NIFTY Metal, exchange: NSE, type: index, sector: Metals, yf_ticker: "^CNXMETAL", aliases: [nifty metal]}
+# Large stocks
+- {symbol: RELIANCE, name: Reliance Industries, exchange: NSE, type: stock, sector: Energy, yf_ticker: RELIANCE.NS, aliases: [reliance, reliance industries, ril]}
+- {symbol: TCS, name: Tata Consultancy Services, exchange: NSE, type: stock, sector: IT, yf_ticker: TCS.NS, aliases: [tcs, tata consultancy]}
+- {symbol: INFY, name: Infosys, exchange: NSE, type: stock, sector: IT, yf_ticker: INFY.NS, aliases: [infosys, infy]}
+- {symbol: HDFCBANK, name: HDFC Bank, exchange: NSE, type: stock, sector: Banks, yf_ticker: HDFCBANK.NS, aliases: [hdfc bank, hdfcbank]}
+- {symbol: ICICIBANK, name: ICICI Bank, exchange: NSE, type: stock, sector: Banks, yf_ticker: ICICIBANK.NS, aliases: [icici bank, icicibank]}
+- {symbol: SBIN, name: State Bank of India, exchange: NSE, type: stock, sector: Banks, yf_ticker: SBIN.NS, aliases: [sbi, state bank of india]}
+- {symbol: ONGC, name: Oil and Natural Gas Corporation, exchange: NSE, type: stock, sector: Energy, yf_ticker: ONGC.NS, aliases: [ongc]}
+- {symbol: BPCL, name: Bharat Petroleum, exchange: NSE, type: stock, sector: Energy, yf_ticker: BPCL.NS, aliases: [bpcl, bharat petroleum]}
+- {symbol: INDIGO, name: InterGlobe Aviation (IndiGo), exchange: NSE, type: stock, sector: Aviation, yf_ticker: INDIGO.NS, aliases: [indigo, interglobe]}
+- {symbol: MARUTI, name: Maruti Suzuki, exchange: NSE, type: stock, sector: Autos, yf_ticker: MARUTI.NS, aliases: [maruti, maruti suzuki]}
+- {symbol: SUNPHARMA, name: Sun Pharmaceutical, exchange: NSE, type: stock, sector: Pharma, yf_ticker: SUNPHARMA.NS, aliases: [sun pharma, sun pharmaceutical]}
+- {symbol: ITC, name: ITC, exchange: NSE, type: stock, sector: FMCG, yf_ticker: ITC.NS, aliases: [itc]}
+- {symbol: HINDUNILVR, name: Hindustan Unilever, exchange: NSE, type: stock, sector: FMCG, yf_ticker: HINDUNILVR.NS, aliases: [hindustan unilever, hul]}
+- {symbol: BHARTIARTL, name: Bharti Airtel, exchange: NSE, type: stock, sector: Telecom, yf_ticker: BHARTIARTL.NS, aliases: [airtel, bharti airtel]}
+- {symbol: HINDALCO, name: Hindalco Industries, exchange: NSE, type: stock, sector: Metals, yf_ticker: HINDALCO.NS, aliases: [hindalco]}
