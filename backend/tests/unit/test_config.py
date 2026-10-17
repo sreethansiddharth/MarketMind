@@ -21,3 +21,7 @@ def test_blank_env_var_uses_default(monkeypatch):
 def test_repo_rate_can_be_set(monkeypatch):
     monkeypatch.setenv("REPO_RATE_PCT", "5.5")
     assert Settings(_env_file=None).repo_rate_pct == 5.5
+
+
+def test_blank_repo_rate_is_none_even_if_env_ignore_empty_is_off():
+    assert Settings(_env_file=None, repo_rate_pct="  ").repo_rate_pct is None  # type: ignore[arg-type]

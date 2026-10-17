@@ -2,7 +2,7 @@
 
 from functools import lru_cache
 
-from pydantic import Field
+from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -32,6 +32,12 @@ class Settings(BaseSettings):
             "https://feeds.reuters.com/reuters/businessNews",
         ]
     )
+
+    @field_validator("repo_rate_pct", mode="before")
+    @classmethod
+    def _blank_is_unset(cls, v: object) -> object:
+        # A blank `REPO_RATE_PCT=` line in .env means "not set", on any pydantic-settings version.
+        return None if isinstance(v, str) and not v.strip() else v
 
     @property
     def cors_origin_list(self) -> list[str]:
