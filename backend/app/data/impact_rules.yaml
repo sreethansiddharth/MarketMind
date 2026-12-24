@@ -1,0 +1,32 @@
+# Curated impact map (CLAUDE.md 7.4). NOT learned. Every row says WHY and points at a source.
+# source_url values are the home pages of the reference institution. Curators should replace
+# them with a specific explanatory article/page when they have one.
+- {event_type: oil_spike, target: brent_crude, direction: up, rationale: "By definition an oil spike means the crude price itself is rising.", source_url: "https://www.eia.gov/"}
+- {event_type: oil_spike, target: airlines, direction: down, rationale: "Jet fuel is one of an airline's largest costs and is priced off crude, so higher oil squeezes margins unless fares rise.", source_url: "https://www.iata.org/"}
+- {event_type: oil_spike, target: upstream_energy, direction: up, rationale: "Companies that produce oil earn more per barrel when prices rise.", source_url: "https://www.eia.gov/"}
+- {event_type: oil_spike, target: oil_marketing, direction: down, rationale: "Fuel retailers buy crude at market prices but retail prices in India are often managed, which can squeeze margins.", source_url: "https://ppac.gov.in/"}
+- {event_type: oil_spike, target: usd_inr, direction: up, rationale: "India imports most of its oil, so a higher oil bill raises demand for dollars and tends to weaken the rupee (USD/INR rises).", source_url: "https://www.rbi.org.in/"}
+- {event_type: oil_spike, target: nifty50, direction: mixed, rationale: "Higher oil raises costs and inflation for an import-dependent economy, but energy producers in the index gain. The net effect varies by episode.", source_url: "https://www.rbi.org.in/"}
+- {event_type: war, target: brent_crude, direction: up, rationale: "Conflict near oil-producing regions or shipping routes raises fear of supply disruption.", source_url: "https://www.eia.gov/"}
+- {event_type: war, target: gold, direction: up, rationale: "Gold is traditionally bought when investors want a store of value during uncertainty.", source_url: "https://www.gold.org/"}
+- {event_type: war, target: nifty50, direction: down, rationale: "Uncertainty often reduces risk appetite and can trigger foreign investor selling, though moves have often reversed.", source_url: "https://www.rbi.org.in/"}
+- {event_type: war, target: airlines, direction: down, rationale: "Higher fuel prices and airspace closures raise costs and disrupt routes.", source_url: "https://www.iata.org/"}
+- {event_type: sanction, target: brent_crude, direction: up, rationale: "Sanctions on an oil exporter can remove supply from the market and lift prices.", source_url: "https://www.eia.gov/"}
+- {event_type: sanction, target: usd_inr, direction: up, rationale: "Higher energy costs and risk aversion can pressure the rupee against the dollar.", source_url: "https://www.rbi.org.in/"}
+- {event_type: sanction, target: metals, direction: mixed, rationale: "Sanctions on metal exporters can lift global prices, helping producers but raising input costs for users.", source_url: "https://www.imf.org/"}
+- {event_type: rate_decision, target: banks, direction: mixed, rationale: "Rate cuts can lower funding costs and lift loan demand but may squeeze lending margins; hikes do the reverse. Direction depends on the situation.", source_url: "https://www.rbi.org.in/"}
+- {event_type: rate_decision, target: autos, direction: mixed, rationale: "Vehicle purchases are often financed with loans, so lower rates help demand and higher rates hurt it.", source_url: "https://www.rbi.org.in/"}
+- {event_type: rate_decision, target: usd_inr, direction: mixed, rationale: "Higher domestic rates can attract foreign money and support the rupee; the market also reacts to what was expected.", source_url: "https://www.rbi.org.in/"}
+- {event_type: rate_decision, target: nifty50, direction: mixed, rationale: "Rates affect company borrowing costs and how future profits are valued. Markets often move on the surprise versus expectations, not the decision itself.", source_url: "https://www.rbi.org.in/"}
+- {event_type: budget, target: nifty50, direction: mixed, rationale: "Tax, spending and borrowing announcements shift expectations for growth and company profits. Direction depends on whether the Budget beats expectations.", source_url: "https://www.indiabudget.gov.in/"}
+- {event_type: budget, target: banks, direction: mixed, rationale: "Government borrowing plans affect bond yields, which affect bank profits and lending.", source_url: "https://www.indiabudget.gov.in/"}
+- {event_type: budget, target: autos, direction: mixed, rationale: "Changes in taxes, duties and rural/infrastructure spending can move vehicle demand.", source_url: "https://www.indiabudget.gov.in/"}
+- {event_type: budget, target: fmcg, direction: mixed, rationale: "Income-tax and rural spending changes can raise or lower household consumption.", source_url: "https://www.indiabudget.gov.in/"}
+- {event_type: election, target: nifty50, direction: mixed, rationale: "Markets dislike uncertainty about policy continuity; a result that differs from expectations can move prices sharply either way.", source_url: "https://eci.gov.in/"}
+- {event_type: election, target: banks, direction: mixed, rationale: "Banks are sensitive to expectations on reform, government spending and growth.", source_url: "https://eci.gov.in/"}
+- {event_type: gold_move, target: gold, direction: up, rationale: "By definition a gold rally means the gold price is rising.", source_url: "https://www.gold.org/"}
+- {event_type: gold_move, target: usd_inr, direction: mixed, rationale: "Gold is priced in dollars; India imports gold, so a gold rally adds to the import bill, while the dollar's own moves also matter.", source_url: "https://www.gold.org/"}
+- {event_type: gold_move, target: nifty50, direction: mixed, rationale: "Strong gold often signals investor caution, but the link to Indian equities is weak and inconsistent.", source_url: "https://www.gold.org/"}
+- {event_type: disaster, target: nifty50, direction: mixed, rationale: "Large natural disasters can disrupt output and local demand; effects are usually regional and short-lived for the broad market.", source_url: "https://ndma.gov.in/"}
+- {event_type: disaster, target: fmcg, direction: mixed, rationale: "Floods or drought can affect crop output, input costs and rural demand.", source_url: "https://ndma.gov.in/"}
+- {event_type: disaster, target: autos, direction: down, rationale: "Supply-chain disruption and weaker local demand can reduce vehicle sales and production.", source_url: "https://ndma.gov.in/"}

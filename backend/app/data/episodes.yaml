@@ -1,0 +1,66 @@
+# Curated, dated episodes used by the historical reaction study (CLAUDE.md 7.5).
+# These are hand-picked dates of well-known events. They are an editorial choice and
+# introduce selection bias; see docs/methodology.md. Verify dates before relying on them.
+oil_spike:
+  description: Sharp rises in Brent crude linked to supply shocks or OPEC+ decisions.
+  note: Episodes were picked because oil rose sharply, so this study describes aftermath only.
+  episodes:
+    - {date: "2018-10-03", label: Brent hits multi-year high ahead of Iran sanctions}
+    - {date: "2019-09-16", label: Drone attack on Saudi Abqaiq facility}
+    - {date: "2020-01-03", label: US strike on Iranian general Soleimani}
+    - {date: "2022-02-24", label: Russia invades Ukraine}
+    - {date: "2022-03-07", label: Brent near 2022 peak}
+    - {date: "2023-04-03", label: Surprise OPEC+ production cut}
+    - {date: "2023-10-09", label: Oil jumps after Hamas attack on Israel}
+    - {date: "2025-06-13", label: Oil jumps after Israel strikes Iran}
+war:
+  description: Outbreaks or major escalations of armed conflict relevant to markets.
+  note: Mixes very different conflicts (regional and global). Treat as a rough guide only.
+  episodes:
+    - {date: "2019-02-26", label: India air strike at Balakot}
+    - {date: "2020-01-03", label: US strike on Iranian general Soleimani}
+    - {date: "2020-06-15", label: India-China clash at Galwan}
+    - {date: "2022-02-24", label: Russia invades Ukraine}
+    - {date: "2023-10-07", label: Hamas attack on Israel}
+    - {date: "2024-04-14", label: Iran launches drones and missiles at Israel}
+    - {date: "2025-05-07", label: India-Pakistan strikes (Operation Sindoor)}
+    - {date: "2025-06-13", label: Israel strikes Iran}
+rate_decision:
+  description: RBI announcements that changed the repo rate.
+  note: Includes both cuts and hikes, so the combined median mixes opposite situations.
+  episodes:
+    - {date: "2019-02-07", label: RBI cuts repo rate}
+    - {date: "2019-04-04", label: RBI cuts repo rate}
+    - {date: "2019-06-06", label: RBI cuts repo rate}
+    - {date: "2019-08-07", label: RBI cuts repo rate}
+    - {date: "2019-10-04", label: RBI cuts repo rate}
+    - {date: "2020-03-27", label: RBI cuts repo rate (COVID)}
+    - {date: "2020-05-22", label: RBI cuts repo rate (COVID)}
+    - {date: "2022-05-04", label: Off-cycle RBI hike}
+    - {date: "2022-06-08", label: RBI hikes repo rate}
+    - {date: "2022-08-05", label: RBI hikes repo rate}
+    - {date: "2022-09-30", label: RBI hikes repo rate}
+    - {date: "2022-12-07", label: RBI hikes repo rate}
+    - {date: "2023-02-08", label: RBI hikes repo rate}
+    - {date: "2025-02-07", label: RBI cuts repo rate}
+    - {date: "2025-04-09", label: RBI cuts repo rate}
+    - {date: "2025-06-06", label: RBI cuts repo rate}
+budget:
+  description: Union Budget presentations.
+  note: The Budget is read during market hours, so part of the move happens on the day itself, which is excluded here to avoid lookahead.
+  episodes:
+    - {date: "2019-07-05", label: Union Budget 2019-20}
+    - {date: "2020-02-01", label: Union Budget 2020-21}
+    - {date: "2021-02-01", label: Union Budget 2021-22}
+    - {date: "2022-02-01", label: Union Budget 2022-23}
+    - {date: "2023-02-01", label: Union Budget 2023-24}
+    - {date: "2024-02-01", label: Interim Budget 2024-25}
+    - {date: "2024-07-23", label: Union Budget 2024-25}
+    - {date: "2025-02-01", label: Union Budget 2025-26}
+election:
+  description: Lok Sabha general election result days.
+  note: Only three general elections are in range, which is deliberately shown as "too few episodes".
+  episodes:
+    - {date: "2014-05-16", label: Lok Sabha 2014 results}
+    - {date: "2019-05-23", label: Lok Sabha 2019 results}
+    - {date: "2024-06-04", label: Lok Sabha 2024 results}

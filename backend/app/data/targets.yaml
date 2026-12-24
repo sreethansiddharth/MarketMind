@@ -1,0 +1,14 @@
+# "Impact targets": the names used in ImpactRule and HistoricalStudy, and the market series
+# used as a stand-in for each one. A proxy is an imperfect stand-in, not the thing itself.
+nifty50:        {label: NIFTY 50 (broad Indian market), symbol: NIFTY}
+brent_crude:    {label: Brent crude oil price, symbol: BRENT}
+gold:           {label: Gold price, symbol: GOLD}
+usd_inr:        {label: USD/INR exchange rate, symbol: USDINR}
+banks:          {label: Banks (NIFTY Bank index), symbol: NIFTYBANK}
+it_exporters:   {label: IT exporters (NIFTY IT index), symbol: NIFTYIT}
+autos:          {label: Autos (NIFTY Auto index), symbol: NIFTYAUTO}
+fmcg:           {label: FMCG (NIFTY FMCG index), symbol: NIFTYFMCG}
+metals:         {label: Metals (NIFTY Metal index), symbol: NIFTYMETAL}
+airlines:       {label: Airlines (proxy - InterGlobe Aviation / IndiGo), symbol: INDIGO}
+upstream_energy: {label: Oil producers (proxy - ONGC), symbol: ONGC}
+oil_marketing:  {label: Fuel retailers (proxy - BPCL), symbol: BPCL}

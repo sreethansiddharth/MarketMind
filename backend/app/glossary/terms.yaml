@@ -1,0 +1,244 @@
+- key: stock
+  title: Stock (share)
+  plain_explanation: A tiny slice of ownership in a company. If the company does well, the slice can become
+    more valuable; if not, it can lose value.
+  example: If a company has 1,000,000 shares and you own 100, you own 0.01% of it.
+  related_terms:
+  - index
+  - dividend
+  - earnings
+- key: index
+  title: Index
+  plain_explanation: A number that tracks how a group of stocks is doing together, so you can see the
+    market's mood in one figure.
+  example: NIFTY 50 tracks 50 large companies listed on the NSE.
+  related_terms:
+  - nifty
+  - sensex
+  - diversification
+- key: nifty
+  title: NIFTY 50
+  plain_explanation: India's best-known stock index, made up of 50 large companies listed on the National
+    Stock Exchange (NSE).
+  example: If NIFTY is up 1% today, large Indian stocks rose about 1% on average, weighted by company
+    size.
+  related_terms:
+  - index
+  - sensex
+- key: sensex
+  title: SENSEX
+  plain_explanation: An index of 30 large companies listed on the Bombay Stock Exchange (BSE). It is the
+    older of India's two headline indices.
+  example: SENSEX and NIFTY usually move in the same direction on most days.
+  related_terms:
+  - index
+  - nifty
+- key: vix
+  title: VIX (volatility index)
+  plain_explanation: A gauge of how much swing the market expects over the next 30 days. A higher number
+    means traders expect bigger moves and are more nervous. It does not say which direction.
+  example: India VIX rising from 12 to 20 suggests traders expect rougher conditions ahead.
+  related_terms:
+  - volatility
+- key: stop_loss
+  title: Stop-loss
+  plain_explanation: A price you decide in advance at which you will sell to limit a loss. Deciding it
+    before you buy keeps emotions out of the choice.
+  example: You buy at ₹100 and set a stop at ₹95. If the price falls to ₹95 you exit, losing about ₹5
+    per share.
+  related_terms:
+  - position_size
+  - paper_trading
+- key: position_size
+  title: Position size
+  plain_explanation: How many shares you buy in one trade. A common approach is to size it so that, if
+    your stop-loss is hit, you lose only a small fixed share of your capital.
+  example: With ₹5,00,000 capital and a 1% limit, you risk at most ₹5,000 on the trade.
+  related_terms:
+  - stop_loss
+  - diversification
+- key: diversification
+  title: Diversification
+  plain_explanation: Spreading money across different companies, sectors or asset types so one bad outcome
+    does not hurt too much. It lowers risk but does not remove it.
+  example: Holding banks, IT and FMCG stocks instead of only banks.
+  related_terms:
+  - sector
+  - volatility
+- key: volatility
+  title: Volatility
+  plain_explanation: How much a price jumps around. High volatility means big swings up and down; low
+    volatility means steadier prices. It measures bumpiness, not direction.
+  example: A stock that often moves 3% a day is more volatile than one that moves 0.5%.
+  related_terms:
+  - vix
+- key: rsi
+  title: RSI (Relative Strength Index)
+  plain_explanation: 'A number from 0 to 100 that compares recent up-days with recent down-days. Above
+    70 is often called ''overbought'' and below 30 ''oversold''. Limits: in a strong trend RSI can stay
+    extreme for a long time, so it is not a buy or sell signal by itself.'
+  example: RSI of 75 means recent gains have outweighed losses by a lot. The price may cool off, or may
+    keep rising.
+  related_terms:
+  - moving_average
+  - volatility
+- key: moving_average
+  title: Moving average
+  plain_explanation: 'The average closing price over the last N days (for example 50 or 200). It smooths
+    daily noise so you can see the direction of the trend. Limit: it lags, meaning it reacts after the
+    price has already moved.'
+  example: If today's price is above its 50-day average, the stock has risen lately.
+  related_terms:
+  - rsi
+  - volume
+- key: volume
+  title: Volume
+  plain_explanation: How many shares changed hands in a day. Big moves on high volume are taken more seriously
+    than big moves on low volume.
+  example: A price jump on 3x the usual volume suggests many traders took part.
+  related_terms:
+  - volume_vs_average
+- key: volume_vs_average
+  title: Volume vs average
+  plain_explanation: Today's volume divided by the average volume of the last 20 days. 1.0 means normal;
+    2.0 means twice as busy as usual.
+  example: A value of 2.0 means today's trading was twice the 20-day average.
+  related_terms:
+  - volume
+- key: dividend
+  title: Dividend
+  plain_explanation: A share of profit a company pays out to its shareholders, usually in cash. Not every
+    company pays one.
+  example: A ₹10 dividend on 100 shares pays ₹1,000.
+  related_terms:
+  - stock
+  - earnings
+- key: pe_ratio
+  title: P/E ratio
+  plain_explanation: Price divided by yearly earnings per share. It shows how many rupees investors pay
+    for ₹1 of annual profit. A high P/E can mean high expectations, or an expensive stock. Compare with
+    similar companies, not across all sectors.
+  example: A stock at ₹200 earning ₹10 per share has a P/E of 20.
+  related_terms:
+  - earnings
+  - sector
+- key: sector
+  title: Sector
+  plain_explanation: A group of companies in the same kind of business, such as banks, IT, autos or pharma.
+    Companies in a sector often react to the same news.
+  example: Oil price news affects airlines and oil producers differently, even though both are in the
+    'oil story'.
+  related_terms:
+  - diversification
+  - index
+- key: commodity
+  title: Commodity
+  plain_explanation: A raw material that is bought and sold in bulk, such as crude oil, gold or wheat.
+  example: Brent crude and gold are commodities.
+  related_terms:
+  - forex
+- key: forex
+  title: Forex (foreign exchange)
+  plain_explanation: The market where currencies are exchanged. The rupee-dollar rate (USD/INR) shows
+    how many rupees one US dollar costs.
+  example: USD/INR at 83 means $1 costs ₹83. A higher number means a weaker rupee.
+  related_terms:
+  - commodity
+  - inflation
+- key: fii_dii
+  title: FII / DII
+  plain_explanation: FII = Foreign Institutional Investors (overseas funds). DII = Domestic Institutional
+    Investors (Indian mutual funds, insurers). Their buying and selling can move the market because they
+    handle very large sums.
+  example: News such as 'FIIs sold ₹3,000 crore of shares' means overseas funds were net sellers that
+    day.
+  related_terms:
+  - index
+  - forex
+- key: repo_rate
+  title: Repo rate
+  plain_explanation: The interest rate at which the Reserve Bank of India (RBI) lends short-term money
+    to banks. It influences loan and deposit rates across the economy.
+  example: When the RBI cuts the repo rate, loans can become cheaper.
+  related_terms:
+  - inflation
+- key: inflation
+  title: Inflation
+  plain_explanation: The rate at which prices in general rise. Higher inflation means your money buys
+    less over time, and it influences central bank interest-rate decisions.
+  example: 5% inflation means something that cost ₹100 last year now costs about ₹105.
+  related_terms:
+  - repo_rate
+- key: earnings
+  title: Earnings
+  plain_explanation: The profit a company reports, usually every quarter. Share prices often move when
+    earnings are better or worse than analysts expected.
+  example: A company earning ₹100 crore when analysts expected ₹120 crore is an 'earnings miss'.
+  related_terms:
+  - pe_ratio
+  - priced_in
+- key: paper_trading
+  title: Paper trading
+  plain_explanation: 'Practising with pretend money at real market prices, so you can learn from mistakes
+    without losing real money. Real trading differs: prices move while you trade, and emotions run higher.'
+  example: Buying 10 virtual shares of a company and tracking the result.
+  related_terms:
+  - stop_loss
+  - position_size
+- key: backtest
+  title: Backtest
+  plain_explanation: 'Testing an idea on past data to see how it would have done. Useful, but easy to
+    fool yourself: past results do not guarantee future results, and a rule tuned to the past may fail
+    in new conditions.'
+  example: '''Buy after every oil spike'' tested on the last 10 years.'
+  related_terms:
+  - sample_size
+  - lookahead_bias
+- key: sample_size
+  title: Sample size
+  plain_explanation: How many past cases a statistic is based on. A pattern seen in 3 cases means very
+    little; one seen in 100 cases means more. MarketMind always shows it, and hides results with too few.
+  example: '''Airlines fell after 6 of 8 oil spikes'' is based on a sample of 8.'
+  related_terms:
+  - backtest
+- key: lookahead_bias
+  title: Lookahead bias
+  plain_explanation: A mistake where a test accidentally uses information that was not yet available at
+    the time. It makes past results look better than they could have been in real life. MarketMind measures
+    reactions from the next trading day after an event to avoid it.
+  example: Measuring a stock's reaction from the price before news came out, when you could only have
+    acted after.
+  related_terms:
+  - backtest
+- key: priced_in
+  title: Priced in
+  plain_explanation: When news was widely expected, the market may have already adjusted before it was
+    announced, so the announcement itself moves prices little. Often the surprise matters, not the news
+    itself.
+  example: If everyone expects an RBI rate cut and it happens, prices may barely react.
+  related_terms:
+  - earnings
+- key: sentiment
+  title: Sentiment
+  plain_explanation: A label (positive, negative, neutral) for the tone of a news article, produced by
+    a computer model. It can be wrong, especially with sarcasm or complex news. It is context, not a verdict
+    on the stock.
+  example: '''Company profit jumps 40%'' is labelled positive.'
+  related_terms:
+  - priced_in
+- key: impact_map
+  title: Impact map
+  plain_explanation: A table showing which markets and sectors an event usually touches, which way, and
+    why. It is curated by people with a stated reason and source for each row. It describes typical links,
+    not guaranteed outcomes.
+  example: 'Oil spike → airlines: down, because fuel is a big cost.'
+  related_terms:
+  - sector
+  - priced_in
+- key: data_delay
+  title: Delayed data
+  plain_explanation: MarketMind uses free, unofficial data that can be delayed or occasionally wrong.
+    Prices are shown as of a stated time and are never live exchange quotes.
+  example: '''As of 17 Oct, 15:30 IST'' means the last value we have is from that moment.'
+  related_terms:
+  - sample_size

@@ -1,107 +1,156 @@
-"""MarketMind Lite API."""
-import math
-import time
+"""FastAPI app factory: routers, CORS, request IDs, JSON logs, error shape, /health."""
 
+import json
+import logging
+import subprocess
+import sys
+import time
+import uuid
+from collections.abc import AsyncIterator, Awaitable, Callable
+from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse
+from fastapi import FastAPI, Request, Response
+from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy import select, text
 
-from .config import CACHE_TTL_SECONDS, HISTORY_DAYS_RETURNED, STOCKS
-from .data import fetch_history
-from .llm import explain
-from .news import fetch_news
-from .indicators import add_indicators
-from .signal import compute_signal
+from . import db
+from .api import (
+    routes_admin,
+    routes_events,
+    routes_glossary,
+    routes_market,
+    routes_news,
+    routes_paper,
+    routes_risk,
+    routes_stocks,
+)
+from .api.errors import register_error_handlers
+from .config import get_settings
+from .deps import DbSession
+from .jobs import scheduler
+from .models import IngestRun
+from .services import seed
 
-app = FastAPI(title="MarketMind Lite")
-_cache: dict[str, tuple[float, dict]] = {}
-_full_cache: dict[str, tuple[float, dict]] = {}
-
-
-def _num(x, nd=2):
-    """float -> rounded float, NaN -> None (NaN is not valid JSON)."""
-    if x is None or (isinstance(x, float) and math.isnan(x)):
-        return None
-    return round(float(x), nd)
-
-
-def build_stock_data(ticker: str) -> dict:
-    df, source = fetch_history(ticker)
-    df = add_indicators(df)
-    last = df.iloc[-1]
-    close = df["Close"]
-    pct = lambda n: _num((close.iloc[-1] / close.iloc[-1 - n] - 1) * 100) if len(close) > n else None
-    return {
-        "ticker": ticker,
-        "name": STOCKS[ticker],
-        "data_source": source,  # "yfinance" (live) or "sample" (offline fallback)
-        "as_of": df.index[-1].strftime("%Y-%m-%d"),
-        "price": {"latest": _num(last["Close"]), "change_1d_pct": pct(1), "change_30d_pct": pct(30)},
-        "indicators": {"sma20": _num(last["sma20"]), "rsi14": _num(last["rsi14"])},
-        "signal": compute_signal(float(last["Close"]), _num(last["sma20"]), _num(last["rsi14"])),
-        "history": [
-            {"date": d.strftime("%Y-%m-%d"), "close": _num(r.Close), "sma20": _num(r.sma20)}
-            for d, r in df.tail(HISTORY_DAYS_RETURNED).iterrows()
-        ],
-    }
+BACKEND_DIR = Path(__file__).resolve().parent.parent
 
 
-def get_stock_data(ticker: str) -> dict:
-    hit = _cache.get(ticker)
-    if hit and time.time() - hit[0] < CACHE_TTL_SECONDS:
-        return hit[1]
-    data = build_stock_data(ticker)
-    _cache[ticker] = (time.time(), data)
-    return data
+class JsonFormatter(logging.Formatter):
+    def format(self, record: logging.LogRecord) -> str:
+        payload = {
+            "ts": self.formatTime(record),
+            "level": record.levelname,
+            "logger": record.name,
+            "msg": record.getMessage(),
+        }
+        for key in ("request_id", "method", "path", "status", "ms"):
+            if hasattr(record, key):
+                payload[key] = getattr(record, key)
+        if record.exc_info:
+            payload["exc"] = self.formatException(record.exc_info)
+        return json.dumps(payload)
 
 
-def get_full(ticker: str) -> dict:
-    """Stock data + news + explanation. Cached together so repeat clicks are instant."""
-    hit = _full_cache.get(ticker)
-    if hit and time.time() - hit[0] < CACHE_TTL_SECONDS:
-        return hit[1]
-    data = dict(get_stock_data(ticker))
-    data["news"] = fetch_news(ticker)
-    data["explanation"] = explain(data, data["news"])
-    _full_cache[ticker] = (time.time(), data)
-    return data
+def configure_logging() -> None:
+    handler = logging.StreamHandler()
+    handler.setFormatter(JsonFormatter())
+    root = logging.getLogger()
+    root.handlers = [handler]
+    root.setLevel(logging.INFO)
 
 
-def _validate(ticker: str) -> str:
-    t = ticker.upper()
-    if t not in STOCKS:
-        raise HTTPException(404, f"Unsupported ticker '{ticker}'. Try: {', '.join(STOCKS)}")
-    return t
+def run_migrations() -> None:
+    """Bring the database to the latest schema (same command Docker runs)."""
+    subprocess.run(
+        [sys.executable, "-m", "alembic", "upgrade", "head"], cwd=BACKEND_DIR, check=True
+    )
 
 
-@app.get("/stocks")
-def list_stocks():
-    return [{"ticker": t, "name": n} for t, n in STOCKS.items()]
+@asynccontextmanager
+async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+    settings = get_settings()
+    run_migrations()
+    with db.SessionLocal() as s:
+        seed.seed_all(s)
+    sched = scheduler.start() if settings.enable_scheduler else None
+    yield
+    if sched:
+        sched.shutdown(wait=False)
 
 
-@app.get("/stock/{ticker}")
-def stock(ticker: str, explain: bool = True):
-    """explain=false skips news + LLM (fast path: prices, indicators, signal only)."""
-    t = _validate(ticker)
-    return get_full(t) if explain else get_stock_data(t)
+def create_app() -> FastAPI:
+    configure_logging()
+    settings = get_settings()
+    app = FastAPI(
+        title="MarketMind API",
+        version="0.1.0",
+        lifespan=lifespan,
+        description="Educational market explainer. Not investment advice.",
+    )
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=settings.cors_origin_list,
+        allow_methods=["GET", "POST"],
+        allow_headers=["*"],
+    )
+    register_error_handlers(app)
+    log = logging.getLogger("marketmind.http")
+
+    @app.middleware("http")
+    async def request_context(
+        request: Request, call_next: Callable[[Request], Awaitable[Response]]
+    ) -> Response:
+        rid = request.headers.get("x-request-id") or uuid.uuid4().hex[:12]
+        start = time.perf_counter()
+        response = await call_next(request)
+        response.headers["x-request-id"] = rid
+        log.info(
+            "request",
+            extra={
+                "request_id": rid,
+                "method": request.method,
+                "path": request.url.path,
+                "status": response.status_code,
+                "ms": round((time.perf_counter() - start) * 1000, 1),
+            },
+        )
+        return response
+
+    for r in (
+        routes_market,
+        routes_news,
+        routes_events,
+        routes_stocks,
+        routes_risk,
+        routes_paper,
+        routes_glossary,
+        routes_admin,
+    ):
+        app.include_router(r.router, prefix="/api/v1")
+
+    @app.get("/health", tags=["ops"])
+    def health(session: DbSession) -> dict:  # type: ignore[type-arg]
+        try:
+            session.execute(text("select 1"))
+            db_ok = True
+        except Exception:
+            db_ok = False
+        last = {}
+        for kind in ("prices", "news", "historical"):
+            ts = session.scalar(
+                select(IngestRun.finished_at)
+                .where(IngestRun.kind == kind, IngestRun.ok.is_(True))
+                .order_by(IngestRun.finished_at.desc())
+                .limit(1)
+            )
+            last[kind] = ts.isoformat() + "Z" if ts else None
+        return {
+            "status": "ok" if db_ok else "degraded",
+            "database": "ok" if db_ok else "down",
+            "last_successful_ingest": last,
+        }
+
+    return app
 
 
-@app.get("/watchlist")
-def watchlist():
-    """One-line summary per stock (no news/LLM, so it is fast and free)."""
-    rows = []
-    for t, name in STOCKS.items():
-        d = get_stock_data(t)
-        rows.append({"ticker": t, "name": name, "price": d["price"]["latest"],
-                     "change_1d_pct": d["price"]["change_1d_pct"], "rsi14": d["indicators"]["rsi14"],
-                     "label": d["signal"]["label"], "data_source": d["data_source"]})
-    return rows
-
-
-FRONTEND = Path(__file__).resolve().parents[2] / "frontend" / "index.html"
-
-
-@app.get("/", include_in_schema=False)
-def index():
-    return FileResponse(FRONTEND)
+app = create_app()
